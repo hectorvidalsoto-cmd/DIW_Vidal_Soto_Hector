@@ -1,0 +1,424 @@
+/**
+ *
+ * Estilos generales de magosto
+ * Autor: Hector Vidal Soto
+ * Fecha: 16/11/2026
+ * Fichero: estilos.css
+ *
+ */
+@charset "UTF-8";
+@import "./fonts.css";
+
+
+/*=============================================
+=            Estilos generales            =
+=============================================*/
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --fuente-cuerpo: 'Lato', Georgia, 'Times New Roman', Times, serif;
+  --fuente-titulos: 'Arvo', Verdana, Geneva, Tahoma, sans-serif;
+  --color-texto: #38271e;
+  --color-texto-secundario: #76675b;
+  --color-secundario: #633b25;
+  --color-texto-cabecera: #fff8ed;
+  --color-sobretitulos: #b65b2c;
+  --bg-color: #f4ede2;
+  --bg-cabecera-pie: #37271e;
+  --bg-panel: #fffdf9;
+  --sobretitulo: #ffd79a;
+  --linea-enlaces-menu: #ffd18a;
+  --fondo-lendas: #ead9c3;
+  --fondo-inputs: #ffffff;
+  --borde-inputs: #b9aa9b;
+  --contorno-focus: #a65d2b;
+  --fondo-focus: wheat;
+  --valid: #39834b;
+  --invalid: #bd4035;
+
+  font: 14px/1.6 var(--fuente-cuerpo);
+  color: var(--color-texto);
+}
+
+body {
+  min-height: 100vh;
+  max-width: 100vw;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, auto) 1fr auto;
+  grid-template-areas:
+    "cabecera cabecera"
+    "menu menu"
+    "contenido contenido"
+    "pie pie";
+  background-color: var(--bg-color);
+}
+
+img {
+  width: 100%;
+  object-fit: cover;
+}
+
+/*=============================================
+=            Estilos de la cabecera            =
+=============================================*/
+
+.cabecera {
+  grid-area: cabecera;
+  background-color: var(--bg-cabecera-pie);
+  width: 100%;
+  color: var(--color-texto-cabecera);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: .5rem 1rem;
+  justify-content: space-between;
+}
+
+.cabecera hgroup {
+  flex: 1;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 1.5rem + 4vw, 4.5rem);
+  font-family: var(--fuente-titulos);
+
+}
+
+.header-logo {
+  display: flex;
+  flex-direction: column;
+}
+
+.sobretitulo {
+  color: var(--sobretitulo);
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-style: var(--fuente-titulos);
+  font-weight: 700;
+  letter-spacing: 0.13rem;
+}
+
+.logo {
+  width: 150px;
+  display: inline-block;
+}
+
+/*=====  End of Estilos de la cabecera  ======*/
+
+
+/*=============================================
+=            Estilos del menu            =
+=============================================*/
+
+.menu {
+  grid-area: menu;
+  background-color: var(--color-secundario);
+  padding: 1rem;
+}
+
+.menu a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: white;
+  font-size: 1.4rem;
+  transition: all .5s ease-out;
+}
+
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+.menu a::after {
+  content: "";
+  width: 0;
+  height: 3px;
+  border-radius: 10%;
+  background-color: transparent;
+}
+
+.menu a:hover::after {
+  width: 100%;
+  background-color: var(--linea-enlaces-menu);
+  transition: all 0.5s ease-out;
+}
+
+
+/*=====  End of Estilos del menu  ======*/
+
+/*=============================================
+=            Estilos del main            =
+=============================================*/
+
+.contenido {
+  grid-area: contenido;
+  font-family: var(--fuente-cuerpo);
+  width: min(1120px, 92%);
+  margin: 2.5rem auto;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(5, auto);
+  grid-template-areas:
+    "introduccion introduccion"
+    "cartel cartel"
+    "tradiciones tradiciones"
+    "lendas lendas"
+    "contacto contacto";
+  gap: 1.8rem;
+}
+
+h2,
+h3 {
+  color: var(--color-secundario);
+  font-family: var(--fuente-titulos);
+}
+
+h2 {
+  font-size: clamp(1, 8rem, 1.2rem + 2vw, 3rem);
+}
+
+h3 {
+  font-size: 1.4rem;
+}
+
+.etiqueta {
+  color: var(--color-sobretitulos);
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-style: var(--fuente-titulos);
+  font-weight: 700;
+  letter-spacing: 0.13rem;
+}
+
+.introduccion {
+  grid-area: introduccion;
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+
+.introduccion p+p {
+  margin-top: .8rem;
+}
+
+.dato {
+  background-color: var(--color-secundario);
+  color: white;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10px;
+  text-transform: uppercase;
+  align-items: center;
+}
+
+.dato-numero {
+  font-size: 4rem;
+  font-weight: bold;
+  font-style: var(--fuente-cuerpo);
+  line-height: 1;
+}
+
+.dato:hover {
+  background-color: var(--color-sobretitulos);
+}
+
+.dato-mes {
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+figcaption {
+  color: var(--borde-inputs)
+}
+
+.panel,
+.card {
+  background-color: var(--bg-panel);
+  border-radius: 14px;
+  padding: 2rem;
+  box-shadow: 0 5px 18px rgba(65, 39, 22, 0.09);
+}
+
+/*=============================================
+=            Estilos sección cartel            =
+=============================================*/
+
+.cartel {
+  grid-area: cartel;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cartel:hover {
+  /* Vuelve a la normalidad al pasar el ratón */
+  filter: sepia(0%) contrast(100%) brightness(100%);
+}
+
+.card img {
+  border-radius: 10px;
+  max-height: 1000px;
+  background: #24130d;
+}
+
+.cartel {
+  grid-area: cartel;
+  filter: sepia(40%) contrast(110%) brightness(95%);
+  transition: filter 0.5 ease;
+}
+
+.cartel:hover {
+  /* Vuelve a la normalidad al pasar el ratón */
+  filter: sepia(0%) contrast(100%) brightness(100%);
+}
+
+
+.tradiciones {
+  grid-area: tradiciones;
+}
+
+.lendas {
+  grid-area: lendas;
+}
+
+.cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, auto));
+  gap: 1.8rem;
+}
+
+.lendas {
+  background-color: var(--fondo-lendas);
+}
+
+.contacto {
+  grid-area: contacto;
+}
+
+label:has(input:focus),
+label:has(select:focus),
+label:has(textarea:focus),
+label:has(+ input:focus),
+label:has(+ select:focus),
+label:has(+ textarea:focus) {
+  font-weight: 700;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+form input:not([type="checkbox"]) {
+  background-color: var(--fondo-inputs);
+}
+
+form input:not([type="checkbox"]), form textarea {
+  width: 100%;
+  border-radius: 6px;
+  padding: 0.75rem;
+  border: 1px solid;
+}
+
+.aceptacion {
+  display: flex;
+  gap: 1rem;
+}
+
+form input:focus {
+  border: var(--contorno-focus);
+  background-color: wheat;
+}
+
+
+
+form input:valid {
+  border: 1px solid var(--valid);
+}
+
+form input:invalid {
+  border: 1px solid var(--invalid);
+}
+
+button {
+  background-color: var(--color-secundario);
+  color: white;
+  font-size: 1.2rem;
+  padding: 1rem;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+button:hover {
+  outline: 3px solid var(--color-secundario);
+  outline-offset: 4px;
+}
+
+
+/*=====  End of Estilos del main  ======*/
+
+
+/*=============================================
+=            Estilos del pie            =
+=============================================*/
+
+.pie {
+  grid-area: pie;
+  background-color: var(--bg-cabecera-pie);
+  color: var(--bg-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pie a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--linea-enlaces-menu);
+  font-size: 1.4rem;
+  transition: all .5s ease-out;
+}
+
+/*=====  End of Estilos del pie  ======*/
+
+@media screen and (min-width: 1024px) {
+  .contenido {
+    grid-template-areas:
+      "introduccion introduccion"
+      "cartel cartel"
+      "tradiciones tradiciones"
+      "lendas contacto"
+      "lendas contacto";
+  }
+
+  .cabecera {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .introduccion {
+    grid-template-columns: 1fr auto;
+  }
+}

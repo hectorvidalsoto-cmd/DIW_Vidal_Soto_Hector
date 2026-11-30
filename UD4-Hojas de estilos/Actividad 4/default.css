@@ -1,0 +1,166 @@
+*,
+*::after,
+*::before {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-texto: #333;
+    line-height: 1.4;
+}
+
+body{
+  min-height: 100vh;
+  
+}
+header {
+    background-color: #d9d9d9;
+    padding: 10px 20px;
+    border-bottom: 1px solid #bbb;
+}
+
+header h1 {
+    color: var(--color-texto);
+    font-size: 1.8em;
+}
+
+header h2 {
+    color: var(--color-texto);
+    font-weight: normal;
+}
+
+nav {
+    float: left;
+    min-width: 80px;
+    max-width: 120px;
+    width: 10%;
+    margin: 0.5em;
+    display: flex;
+    justify-content: center;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid rgb(105, 105, 105);
+    border-radius: 10px;
+    box-shadow: 10px 10px 5px #888888;
+    background-color: #f2f2f2;
+}
+
+nav li {
+    text-align: center;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    padding: 8px 16px;
+    margin: 2px;
+    background-color: #fafafa;
+}
+
+nav li a {
+    text-decoration: none;
+    color: #333;
+    display: block;
+}
+
+nav li:hover {
+    background-color: #a9a9a9;
+}
+
+nav li:hover a {
+    color: #ffffff;
+}
+
+#content {
+    float: left;
+    width: 70%;
+    padding: 1rem;
+    overflow: hidden;
+}
+
+#content p{
+    padding-left: 1rem;
+}
+#content ul{
+    padding-left: 2rem;
+}
+
+h2, h3, h4{
+    text-align: center;
+}
+#left {
+    float: left;
+    width: 49%;
+    padding-right: 1%;
+}
+
+#right {
+    float: left;
+    width: 49%;
+    margin-left: 1%;
+}
+
+#left h2,
+#right h2 {
+    color: var(--color-texto);
+}
+
+#left > p:first-of-type,
+#right > p:first-of-type {
+    font-weight: bold;
+}
+
+aside {
+    min-width: 120px;
+    max-width: 200px;
+    width: 20%;
+    float: right;
+    margin: 1em 1em 0 0;
+    padding: 10px;
+    background-color: rgba(220, 220, 220, 0.425);
+    line-height: 1.5em;
+    border-radius: 5px;
+}
+
+aside h2 {
+    color: var(--color-texto);
+    font-size: 1.1em;
+}
+
+aside ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+aside li {
+    margin-bottom: 5px;
+}
+
+aside a {
+    color: #333;
+    text-decoration: none;
+}
+
+aside a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    clear: both;
+    background-color: #d9d9d9;
+    text-align: center;
+    padding: 10px;
+    border-top: 1px solid #bbb;
+    font-size: 0.9rem;
+    text-align: start;
+    color: black;
+
+    /* otra forma de poner el pie en el fondo, esta no es muy usada*/
+    width: 100%;
+    margin-top: 3rem;
+    position: absolute;
+    bottom: 0;
+}
