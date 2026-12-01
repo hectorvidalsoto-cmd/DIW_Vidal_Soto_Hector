@@ -1,3 +1,5 @@
+@charset "utf-8";
+@import "./dte_layout.css";
 /*
    DTE estilo tipográfico
    Author: 
@@ -7,13 +9,39 @@
 
 */
 
-
+@font-face {
+   font-family: Quicksand;
+   src: url('Quicksand-Regular.woff') format('woff'),
+      url('Quicksand-Regular.ttf') format('truetype');
+}
 
 /* HTML and Body Styles */
 
+html {
+   background-color: hsl(27, 72%, 72%);
+}
 
+body {
+   color: rgb(91, 91, 91);
+   background-color: ivory;
+   font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
 
+h1,
+h2 {
+   font-family: Quicksand, Verdana, Geneva, Tahoma, sans-serif;
+   letter-spacing: 0.1em;
+}
 
+h1 {
+   color: white;
+   background-color: rgb(222, 128, 60);
+}
+
+h2 {
+   color: white;
+   background-color: rgb(235, 177, 131);
+}
 
 /* Heading Styles */
 
@@ -24,15 +52,15 @@
 
 /* Aside and Blockquote Styles */
 
+aside blockquote {
+   color: rgb(232, 165, 116);
+}
 
+/* Navigation Styles */
 
-
-
-/* Navigation Styles */	
-
-
-
-
+nav>ul {
+   line-height: 2em;
+}
 
 /* List Styles */
 
@@ -42,19 +70,13 @@
 
 /* Footer Styles */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+body>footer address {
+   background-color: rgb(222, 128, 60);
+   color: rgba (255, 255, 255, 07);
+   font: normal small-caps bold 0 9em/3em,
+      Quicksand, Verdana, Geneva, sans-serif;
+   text-align: center;
+}
 
 /*
 Notice for the Quicksand-Regular Font

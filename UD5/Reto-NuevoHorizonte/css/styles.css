@@ -1,0 +1,110 @@
+*,
+*::after,
+*::before {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-principal: #254C3B;
+    --color-oscuro: #203B30;
+    --color-secundario: #D39B43;
+    --color-secundario-hover: #B77C28;
+    --color-destacado: #F0C477;
+    --color-texto: #263238;
+    --color-fondo: #F1F4F1;
+    --color-contraste: #FFFFFF;
+
+    /* --h1-movil: 2.5rem;
+    --h1-escritorio: 3rem;
+    --h2-movil: 1.7rem;
+    --h2-escritorio: 2rem;
+    --h3-movil: 1.3rem;
+    --h3-escritorio: 1.3rem;
+    --general-movil: 1rem;
+    --general-escritorio: 1.1rem;
+    --portada-movil: 1rem;
+    --portada-escritorio: 1.2rem;
+    --nav-movil: 0.9rem;
+    --nav-escritorio: 1rem; */
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/*=============================================
+=             Estilos del header              =
+=============================================*/
+
+.cabecera {
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(255, 255, 255, 0.644);
+}
+
+/*=====   End of Estilos del header    ======*/
+
+/*=============================================
+=              Estilos del main               =
+=============================================*/
+
+main {
+    width: 90vw;
+    margin: 0 auto;
+}
+
+main h2, main h3 {
+    color: var(--color-principal)
+}
+
+img {
+    width: 100%;
+    object-fit: cover;
+}
+
+h2 span {
+    color: var(--color-secundario);
+}
+
+.btn {
+    background-color: var(--color-secundario);
+    text-decoration: none;
+    color: var(--color-principal);
+}
+
+.portada__etiqueta {
+    color: var(--color-destacado);
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+
+    width: 190px;
+}
+
+
+/*=====    End of Estilos del main     ======*/
+
+/*=============================================
+=              Estilos del footer             =
+=============================================*/
+
+.pie > * {
+    color: var(--color-contraste);
+    background-color: var(--color-oscuro);
+}
+
+/*=====   End of Estilos del footer    ======*/
