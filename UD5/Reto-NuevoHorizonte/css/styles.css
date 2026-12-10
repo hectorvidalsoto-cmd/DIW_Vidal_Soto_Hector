@@ -299,7 +299,7 @@ img {
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
-    justify-content: center
+    justify-content: center;
 }
 
 .pie__redes a {
