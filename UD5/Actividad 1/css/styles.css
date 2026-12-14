@@ -1,0 +1,11 @@
+.gallery {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+}
+
+.gallery li {
+    display: -webkit-flex;
+    display: flex;
+}
