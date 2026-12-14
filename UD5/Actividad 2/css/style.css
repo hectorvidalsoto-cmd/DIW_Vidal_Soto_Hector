@@ -33,9 +33,9 @@ a {
 }
 
 body {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
 }
 
 body>* {
@@ -45,17 +45,89 @@ body>* {
 
 /*********** cabecera **********/
 
+header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header ul {
+  display: flex;
+  gap: 1rem;
+}
+
+header a {
+  transition: 0.5s;
+  border: 0px solid black;
+  border-radius: 10px;
+  padding: 0.5rem;
+}
+
+header li a:hover {
+  background-color: var(--menu-fondo-color);
+  border: 1px solid black;
+  border-radius: 10px;
+}
+
+header li:first-child {
+  font-weight: bold;
+}
+
+.cta-contact {
+  border: 1px solid black;
+  border-radius: 10px;
+  padding: 0.5rem;
+}
 
 /********** contenido principal de la página ***********/
 
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url(../img/fondo.jpg) no-repeat;
+  background-size: cover;
+  background-position: center;
+}
 
 /******* galeria ****/
 
 
+
 /***** estilo de la tienda *****/
 
+
+
 /********* pie ********/
+
+footer {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.accesibilidad {
+  display: flex;
+  gap: 1rem;
+}
+
+footer ul {
+  display: flex;
+  gap: 1rem;
+}
 
 
 /****** Media Queries ************/
 
+@media screen and (min-width: 1024px) {
+  header {
+    flex-direction: row;
+  }
+
+  footer {
+    flex-direction: row;
+  }
+}
