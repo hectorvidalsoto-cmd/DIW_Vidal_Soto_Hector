@@ -1,0 +1,453 @@
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-principal: #254C3B;
+  --color-oscuro: #203B30;
+  --color-secundario: #D39B43;
+  --color-secundario-hover: #B77C28;
+  --color-destacado: #F0C477;
+  --color-texto: #263238;
+  --color-fondo: #F1F4F1;
+  --color-contraste: #FFFFFF;
+
+  /* --h1-movil: 2.5rem;
+    --h1-escritorio: 3rem;
+    --h2-movil: 1.7rem;
+    --h2-escritorio: 2rem;
+    --h3-movil: 1.3rem;
+    --h3-escritorio: 1.3rem;
+    --general-movil: 1rem;
+    --general-escritorio: 1.1rem;
+    --portada-movil: 1rem;
+    --portada-escritorio: 1.2rem;
+    --nav-movil: 0.9rem;
+    --nav-escritorio: 1rem; */
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+
+  max-width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+}
+
+nav ul {
+  list-style: none;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+.icono {
+  width: 32px;
+  font-size: 2rem;
+}
+
+/*=============================================
+=             Estilos del header              =
+=============================================*/
+
+.cabecera {
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(255, 255, 255, 0.644);
+  gap: 1rem;
+  align-items: center;
+
+  position: sticky;
+  top: 0;
+}
+
+.menu * {
+  font-size: 0.9rem;
+  justify-content: center;
+}
+
+.menu ul {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  padding: 1rem;
+}
+
+.menu a {
+  text-decoration: none;
+  color: var(--color-texto);
+  font-weight: bold;
+  font-size: 1.2rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--color-secundario);
+  outline-offset: 4px;
+}
+
+.linea {
+  width: 0;
+  height: 3px;
+  border-radius: 20px;
+  background-color: transparent;
+  transition: all 0.3s ease-in-out;
+}
+
+.menu a:hover .linea {
+  width: 100%;
+  background-color: var(--color-secundario);
+}
+
+/*=====   End of Estilos del header    ======*/
+
+/*=============================================
+=              Estilos del main               =
+=============================================*/
+/* Falta el factor de crecimiento */
+main {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+main h1 {
+  font-size: 2.5rem;
+}
+
+main h2 {
+  font-size: 1.7rem;
+  color: var(--color-principal)
+}
+
+main h3 {
+  font-size: 1.3rem;
+  color: var(--color-principal)
+}
+
+main p {
+  font-size: 1rem;
+}
+
+
+h2 span {
+  color: var(--color-secundario);
+}
+
+.btn {
+  text-decoration: none;
+  display: inline-block;
+  background-color: var(--color-secundario);
+  color: var(--color-oscuro);
+  padding: 1rem 1.5rem;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.btn:hover {
+  outline: 4px solid var(--color-secundario);
+  outline-offset: 5px;
+}
+
+img {
+  max-width: 100%;
+  object-fit: cover;
+}
+
+.portada {
+  min-height: 500px;
+  background-image:
+    linear-gradient(180deg, transparent, var(--color-oscuro)),
+    url("../img/portada.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.portada h1 {
+  color: var(--color-contraste);
+}
+
+.portada span {
+  color: var(--color-secundario);
+}
+
+.portada h2 {
+  color: var(--color-contraste);
+}
+
+.portada__etiqueta {
+  color: var(--color-destacado);
+}
+
+.portada__texto {
+  color: var(--color-contraste);
+  font-size: 1rem;
+}
+
+.portada__contenido {
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+
+.portada_texto {
+  max-width: 600px;
+}
+
+.proyecto {
+  text-align: center;
+}
+
+.propuestas {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: center;
+  background-color: var(--color-fondo);
+}
+
+.contenedor {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.participa {
+  text-align: center;
+}
+
+.participa h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--verde-oscuro);
+  margin-bottom: 16px;
+}
+
+.participa p {
+  max-width: 640px;
+  margin: 0 auto 32px;
+}
+
+.cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(auto, 350px));
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.cards__card {
+  background-color: var(--color-contraste);
+  padding: 2rem;
+  border-radius: 8px;
+
+  transition: all .3s ease-in-out;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+
+.cards__card h3 {
+  color: var(--color-principal);
+  font-size: 1.3rem;
+}
+
+.cards__card .icono {
+  color: var(--color-principal);
+  transition: all .3s ease-in-out;
+}
+
+.cards__card:hover {
+  box-shadow: 4px 4px 15px;
+}
+
+.cards__card:hover .icono {
+  color: var(--color-secundario-hover);
+}
+
+
+.logo {
+  display: inline-block;
+  width: 190px;
+}
+
+
+/*=====    End of Estilos del main     ======*/
+
+/*=============================================
+=              Estilos del footer             =
+=============================================*/
+
+.pie {
+  color: var(--color-contraste);
+  background-color: var(--color-oscuro);
+  /* padding: 56px 40px 32px; */
+  align-items: start;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+
+  align-items: center;
+  text-align: center;
+  /* gap: 28px; */
+  gap: .5rem;
+}
+
+/* 
+.pie h2 span {
+  color: var(--color-secundario);
+}
+
+.pie .left p {
+  color: var(--color-contraste);
+  font-size: 0.95rem;
+}
+
+.pie nav ul {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pie nav a {
+  color: var(--color-contraste);
+  transition: color 0.3s;
+}
+
+.pie nav a:hover {
+  color: var(--color-secundario);
+}
+
+.pie__redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.pie__redes a {
+  color: var(--color-fondo);
+  transition: color 0.3s;
+}
+
+.pie__redes a:hover {
+  color: var(--color-secundario-hover);
+}
+
+.pie .right p {
+  color: var(--color-contraste);
+} */
+
+.pie nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  list-style: none;
+}
+
+.pie__redes .icono, .pie a {
+  color: var(--color-blanco);
+  transition: all .3s ease-in-out;
+}
+
+.pie a:hover, .pie a:hover .icono {
+  color: var(--color-destacado);
+}
+
+.pie__redes {
+  list-style: none;
+  display: flex;
+  gap: .5rem;
+  justify-content: center;
+}
+
+.left, .right {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+/*=====   End of Estilos del footer    ======*/
+
+@media screen and (min-width: 1024px) {
+  .cabecera {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  body {
+    font-size: 1.1rem;
+  }
+
+  /* .menu * {
+    font-size: 1rem;
+  } */
+
+  .portada {
+    min-height: 650px;
+  }
+
+  main h1 {
+    font-size: 4.5rem;
+  }
+
+  main h2 {
+    font-size: 2rem;
+  }
+
+  /* .portada p {
+    font-size: 1.1rem;
+  } */
+
+  /* main p {
+    font-size: 1.2rem;
+  } */
+
+  .pie {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  /* No hace falta lo definimos a nivel de móvil
+  .pie {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+  }
+
+  .pie nav ul {
+    align-items: center;
+  }
+
+  .pie__redes {
+    justify-content: center;
+  } */
+}
